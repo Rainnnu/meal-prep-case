@@ -1,0 +1,33 @@
+<template>
+<style>
+@font-face{font-family:Kitchen;src:url('assets/noto-sans-sc.ttf') format('truetype');font-weight:400 700}*{box-sizing:border-box}#root{position:absolute;inset:0;background:#e8ebdf;color:#292c22;font-family:Kitchen,sans-serif}#flow-stage{position:absolute;inset:0}#flow-brand{position:absolute;top:105px;left:160px;font-size:32px;letter-spacing:4px;color:#42634c}#flow-footer{position:absolute;left:160px;bottom:108px;font-size:28px;color:#535d4b}.flow-panel{position:absolute;inset:0}.flow-copy{position:absolute;left:160px;top:310px;width:960px}.flow-index{color:var(--accent,#b83e26);font-size:32px;letter-spacing:5px;margin:0 0 30px}.flow-copy h2{font-size:84px;line-height:1.4;font-weight:700;margin:0 0 30px}.flow-copy p{font-size:34px;line-height:1.8;max-width:900px;margin:0}.flow-screen{position:absolute;right:230px;top:130px;width:360px;border:10px solid #fff;border-radius:34px;overflow:hidden;box-shadow:0 30px 65px #293c271a}.flow-screen img{width:100%;display:block}.flow-stamp{position:absolute;right:160px;bottom:105px;font-size:28px;color:#535d4b}.flow-panel{opacity:0}#capture-panel{opacity:1}
+</style>
+<div id="root" data-composition-id="flow" data-width="1920" data-height="1080">
+<div id="flow-stage" class="clip" data-start="0" data-duration="15" data-track-index="1" data-layout-allow-overlap data-hold>
+<div id="flow-brand">照做 / ZHAOZUO</div>
+<div id="capture-panel" class="flow-panel"><div class="flow-copy"><div class="flow-index">01 / CAPTURE</div><h2>平台素材，变成私人菜谱</h2><p>用户提供文本或步骤图，<br>AI 整理，核对后保存。</p></div><div class="flow-screen"><img src="assets/capture.png" alt="菜谱草稿确认界面"></div></div>
+<div id="plan-panel" class="flow-panel"><div class="flow-copy"><div class="flow-index">02 / PLAN</div><h2>把一周安排放在眼前</h2><p>安排日期与餐次，<br>再决定这次要采购哪些菜。</p></div><div class="flow-screen"><img src="assets/week.png" alt="七天三餐周历界面"></div></div>
+<div id="shop-panel" class="flow-panel"><div class="flow-copy"><div class="flow-index">03 / SHOP</div><h2>带走一份采购清单</h2><p>合并同名食材，保留餐次来源；<br>改一道菜，不用重抄整张清单。</p></div><div class="flow-screen"><img src="assets/shopping.png" alt="分类购物清单界面"></div></div>
+<div id="cook-panel" class="flow-panel"><div class="flow-copy"><div class="flow-index">04 / COOK</div><h2>看过教程，也能按步跟做</h2><p>每步聚焦一个动作，<br>用完成信号帮助判断。</p></div><div class="flow-screen"><img src="assets/cook.png" alt="单步做菜界面"></div></div><div id="flow-footer">素材识别 → 排餐采购 → 单步跟做</div>
+</div></div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+// A persistent stage carries three product states; all motion can be sought.
+// The registry soft-blur-in primitive informs the arriving copy reveal.
+tl.fromTo('#capture-panel .flow-copy',{opacity:.3,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.5,ease:'power4.out'},0);
+tl.fromTo('#capture-panel .flow-screen',{x:50},{x:0,duration:.65,ease:'expo.out'},0);
+tl.to('#capture-panel',{opacity:0,duration:.24,ease:'power3.in'},3.75);
+tl.fromTo('#plan-panel',{opacity:0},{opacity:1,duration:.4,ease:'power4.out'},4);
+tl.fromTo('#plan-panel .flow-screen',{y:65},{y:0,duration:.65,ease:'expo.out'},4);
+tl.to('#plan-panel',{opacity:0,duration:.24,ease:'power3.in'},7.75);
+tl.fromTo('#shop-panel',{opacity:0},{opacity:1,duration:.4,ease:'power4.out'},8);
+tl.fromTo('#shop-panel .flow-copy',{filter:'blur(6px)'},{filter:'blur(0px)',duration:.45,ease:'power4.out'},8);
+tl.fromTo('#shop-panel .flow-screen',{x:65},{x:0,duration:.65,ease:'expo.out'},8);
+tl.to('#shop-panel',{opacity:0,duration:.24,ease:'power3.in'},11.75);
+tl.fromTo('#cook-panel',{opacity:0},{opacity:1,duration:.4,ease:'power4.out'},12);
+tl.fromTo('#cook-panel .flow-screen',{y:40},{y:0,duration:.6,ease:'expo.out'},12);
+tl.to({}, {duration:.1},14.8);
+window.__timelines.flow=tl;
+</script>
+</template>
